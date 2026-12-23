@@ -1,0 +1,85 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/sora";
+@import "tailwindcss";
+
+/* Royal blue, white and coral. The coffee theme below overrides the same names. */
+@theme {
+  --color-royal: #2438b5;
+  --color-deep: #152273;
+  --color-ink: #121c4e;
+  --color-muted: #55627d;
+  --color-accent: #ff7a59;
+  --color-tint: #ffe9e2;
+  --color-line: #dce2ee;
+  --color-base: #f4f6fb;
+  --color-pearl: #ffffff;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-display: "Sora Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+:root[data-theme="coffee"] {
+  --color-royal: #5a3826;
+  --color-deep: #321e13;
+  --color-ink: #3b2418;
+  --color-muted: #735c4e;
+  --color-accent: #dc9c5c;
+  --color-tint: #f6e6d3;
+  --color-line: #e9ddd0;
+  --color-base: #f8f3ed;
+  --color-pearl: #fffdfa;
+}
+
+body { color: var(--color-ink); background: var(--color-base); }
+h1, h2 { font-family: var(--font-display); }
+.silk { background: var(--color-pearl); }
+.field {
+  width: 100%; border: 1px solid var(--color-line); background: white;
+  border-radius: 1rem; padding: .7rem 1rem; font-size: .875rem;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  border-radius: 999px; padding: .6rem 1.15rem; font-size: .875rem; font-weight: 600; cursor: pointer;
+  transition: filter .15s, background-color .15s;
+}
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn-main { background: var(--color-accent); color: var(--color-ink); box-shadow: 0 8px 20px -10px var(--color-accent); }
+.btn-main:hover:not(:disabled) { filter: brightness(1.06); }
+.btn-quiet { background: white; border: 1px solid var(--color-line); }
+.btn-quiet:hover:not(:disabled) { background: var(--color-tint); }
+@layer base { :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; } }
+
+
+.royal {
+  background:
+    radial-gradient(40rem 30rem at 90% -10%, rgb(255 122 89 / .35), transparent 60%),
+    linear-gradient(150deg, var(--color-royal), var(--color-deep));
+}
+/* on royal surfaces the focus ring is coral */
+.royal :focus-visible { outline-color: var(--color-accent); }
+
+.page { animation: page .55s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes page { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(6px); } }
+.arrive { animation: pop .5s cubic-bezier(.34,1.45,.64,1) backwards; }
+@keyframes pop { from { opacity: 0; transform: translateY(20px) scale(.92); } }
+.lift { transition: transform .3s cubic-bezier(.34,1.45,.64,1), box-shadow .3s, background-color .3s; }
+.lift:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgb(18 28 78 / .5); }
+.btn:active:not(:disabled) { transform: scale(.96); }
+
+/* review drawer slides in from the right */
+.drawer {
+  position: fixed; inset: 0 0 0 auto; margin: 0; height: 100dvh; max-height: none;
+  width: min(44rem, 100%); max-width: none; border: 0; padding: 0;
+  background: var(--color-base); color: var(--color-ink);
+  translate: 100% 0;
+  transition: translate .45s cubic-bezier(.2,.8,.2,1), display .45s allow-discrete, overlay .45s allow-discrete;
+}
+.drawer[open] { translate: 0 0; }
+.drawer::backdrop { background: rgb(18 28 78 / 0); transition: background-color .45s, display .45s allow-discrete, overlay .45s allow-discrete; }
+.drawer[open]::backdrop { background: rgb(18 28 78 / .45); }
+@starting-style {
+  .drawer[open] { translate: 100% 0; }
+  .drawer[open]::backdrop { background: rgb(18 28 78 / 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+}

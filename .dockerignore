@@ -1,0 +1,17 @@
+.git
+.vscode
+.env
+.env.*
+**/.env
+**/.env.*
+frontend/.next
+frontend/node_modules
+frontend/src
+frontend/tsconfig.tsbuildinfo
+__pycache__
+**/__pycache__
+*.py[cod]
+*.7z
+uploads
+Test.mp4
+Test Image.jpeg

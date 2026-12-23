@@ -1,0 +1,24 @@
+# Local environment settings and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Generated or local-only files
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/.next/
+frontend/tsconfig.tsbuildinfo
+frontend/src/
+frontend/.git/
+.vscode/
+uploads/
+*.7z
+Test.mp4
+Test Image.jpeg
+/page.tsx
